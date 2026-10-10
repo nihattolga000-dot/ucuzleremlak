@@ -1,0 +1,79 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Property {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  price       Float
+  currency    String   @default("TRY") // TRY, USD, EUR
+  location    String   // e.g. "Tarabya, Sarıyer"
+  status      String   // e.g. "Satılık", "Kiralık"
+  type        String   // e.g. "Villa & Malikane", "Konut"
+  
+  bedrooms    String
+  bathrooms   Int
+  area        Int      // Square meters
+  
+  coverImage  String
+  
+  isExclusive Boolean  @default(false)
+  hasVerifiedTitle Boolean @default(false) // Doğrulanmış Tapu
+  
+  images      PropertyImage[]
+  
+  propertyNo  String   @default(uuid())
+  views       Int      @default(0)
+  parking     String   @default("")
+  buildingAge String   @default("")
+  buildingCondition String @default("")
+  heating     String   @default("")
+  usageStatus String   @default("")
+  titleStatus String   @default("")
+  agentName   String   @default("Mustafa AÇIKYÜREK")
+  agentTitle  String   @default("Kıdemli Lüks Konut Direktörü")
+  agentPhone  String   @default("")
+  agentImage  String   @default("")
+
+  inComplex   Boolean  @default(false)
+  hasLandscapeView Boolean @default(false)
+  hasPool     Boolean  @default(false)
+  hasGarage   Boolean  @default(false)
+  isSmartHome Boolean  @default(false)
+  isCreditEligible Boolean @default(true)
+
+  // New Detailed Features (stored as comma-separated strings or booleans)
+  isExchangeable Boolean @default(false)
+  kitchen     String   @default("")
+  facade      String   @default("") // Kuzey, Güney etc.
+  interiorFeatures String @default("") // ADSL, Akıllı Ev etc.
+  exteriorFeatures String @default("") // Asansör, Güvenlik etc.
+  neighborhoodFeatures String @default("") // Cami, Market etc.
+  transportation String @default("") // Metro, Otobüs etc.
+  viewFeatures String @default("") // Doğa, Deniz etc.
+  suitableForDisabled String @default("") // Asansör, Rampa etc.
+  videoUrl    String @default("")
+  tour3DUrl   String @default("")
+
+  mapLocation String @default("")
+  realEstateIndex String @default("")
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model PropertyImage {
+  id         String   @id @default(cuid())
+  url        String
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+}

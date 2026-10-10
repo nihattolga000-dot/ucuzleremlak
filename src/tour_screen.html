@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+
+<html lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-container-lowest": "#ffffff", "on-error-container": "#93000a", "secondary-fixed": "#dbe1ff", "surface-container": "#eaedff", "primary-fixed": "#ffdad6", "secondary": "#565d79", "inverse-primary": "#ffb4ab", "outline": "#916f6b", "surface-dim": "#d2d9f4", "on-surface": "#131b2e", "surface": "#faf8ff", "on-primary-container": "#fff6f5", "background": "#faf8ff", "surface-bright": "#faf8ff", "on-background": "#131b2e", "outline-variant": "#e6bdb8", "on-secondary-fixed-variant": "#3e4660", "on-secondary": "#ffffff", "on-tertiary-container": "#ddfff9", "primary": "#b70011", "secondary-fixed-dim": "#bec5e5", "on-secondary-container": "#5a627e", "on-surface-variant": "#5c403c", "on-tertiary": "#ffffff", "on-primary": "#ffffff", "inverse-surface": "#283044", "tertiary": "#00655c", "primary-container": "#dc2626", "primary-fixed-dim": "#ffb4ab", "on-tertiary-fixed-variant": "#005049", "surface-container-high": "#e2e7ff", "tertiary-fixed": "#89f5e7", "tertiary-fixed-dim": "#6bd8cb", "on-tertiary-fixed": "#00201d", "on-primary-fixed-variant": "#93000b", "inverse-on-surface": "#eef0ff", "surface-variant": "#dae2fd", "on-secondary-fixed": "#131a33", "tertiary-container": "#008075", "error-container": "#ffdad6", "secondary-container": "#d8deff", "surface-tint": "#bf0715", "surface-container-highest": "#dae2fd", "on-error": "#ffffff", "error": "#ba1a1a", "on-primary-fixed": "#410002", "surface-container-low": "#f2f3ff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xl": "2.5rem", "space-md": "1rem", "gutter": "1.5rem", "space-xs": "0.25rem", "space-2xl": "4rem", "space-lg": "1.5rem", "margin-mobile": "1rem", "space-sm": "0.5rem", "margin": "2.5rem", "gutter-mobile": "0.75rem" }, "fontFamily": { "body-md": ["Plus Jakarta Sans"], "display-hero": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "headline-xl-mobile": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "display-hero-mobile": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "body-xl": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"] }, "fontSize": { "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "display-hero": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "800" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-xl-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "600" }], "display-hero-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "body-xl": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_4px_20px_-4px_rgba(19,27,46,0.06)]"><div class="h-20 w-full max-w-7xl mx-auto px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm shrink-0"><div class="w-11 h-11 rounded-lg bg-surface-container-high flex items-center justify-center p-space-xs"><span class="material-symbols-outlined text-primary text-headline-sm">real_estate_agent</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface uppercase font-bold leading-tight">ÜÇÜZLER</span><span class="font-label-sm text-label-sm text-secondary tracking-widest uppercase">Emlak &amp; Bina Yönetimi</span></div></div><nav class="hidden lg:flex items-center gap-space-lg" data-active-classes="bg-secondary-container text-on-secondary-fixed font-bold rounded-lg px-space-sm py-space-xs"><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-space-xs px-space-sm" data-path="satilik-portfoy" href="#">Satılık</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-space-xs px-space-sm" data-path="kiralik-portfoy" href="#">Kiralık</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-space-xs px-space-sm" data-path="markali-projeler" href="#">Projeler</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-space-xs px-space-sm" data-path="danismanlarimiz" href="#">Danışmanlarımız</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-space-xs px-space-sm" data-path="bina-yonetimi" href="#">Bina Yönetimi</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-space-xs px-space-sm" data-path="kurumsal" href="#">Kurumsal</a></nav><div class="flex items-center gap-space-sm shrink-0"><a class="hidden sm:flex items-center gap-space-xs px-space-sm py-space-xs rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all" data-path="karsilastirma" href="#"><span class="material-symbols-outlined text-body-lg text-secondary">compare_arrows</span><span class="font-label-sm text-label-sm">Karşılaştır</span><span class="w-5 h-5 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm flex items-center justify-center font-bold">2</span></a><a class="hidden sm:flex items-center gap-space-xs px-space-sm py-space-xs rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all" data-path="favoriler" href="#"><span class="material-symbols-outlined text-body-lg text-primary">favorite</span><span class="w-5 h-5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm flex items-center justify-center font-bold">5</span></a><div class="hidden md:flex items-center bg-surface-container-low rounded-lg p-space-xs"><span class="font-label-sm text-label-sm px-space-xs py-space-xs rounded bg-surface-container-lowest font-bold text-on-surface">TRY</span><span class="font-label-sm text-label-sm px-space-xs py-space-xs text-secondary hover:text-on-surface cursor-pointer">USD</span><span class="font-label-sm text-label-sm px-space-xs py-space-xs text-secondary hover:text-on-surface cursor-pointer">EUR</span></div><a class="flex items-center gap-space-xs bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg px-space-md py-space-sm rounded-lg transition-all shadow-[0_8px_16px_-4px_rgba(220,38,38,0.25)]" data-path="ilan-ver" href="#"><span class="material-symbols-outlined text-body-md">add_home_work</span><span class="hidden xl:inline">+ İlan Ver / Mülkünüzü Satın</span><span class="xl:hidden">+ İlan Ver</span></a><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary/20" src="https://lh3.googleusercontent.com/aida/AEtjO1UGTfLPwBOFfn36CyDvcXeHSeV4PgpmHVoBoJgP1lxJu3z_hI_ifQdJp-cWKSWFw5QUiSLAhrDDyxi273IBzgn1ZsBw9gy7sCRBDIDpK7ZA3_Z18qxkMfTb_45kkztCWHNrSmqm5WuQlkqlDZHuSkI7HOkgIvFR6Z6p_ZpZNy98S_bV8eieNVsD5a5eEeDSH_CJm0Zylw84yIEj8RrnYVEelPxtiKwJZmKarlT0lmvrZYuZ2wz4TyFEMlKT30vFoq0RRmOmzfwKdw"/></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-80px)]"><div class="flex flex-col w-full relative">
+<!-- Background Listing Page Context (Subtle Underlay) -->
+<div class="w-full opacity-35 filter blur-sm pointer-events-none select-none max-w-7xl mx-auto px-margin py-space-lg flex flex-col gap-space-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm text-secondary font-label-md">
+<span>Portföy</span>
+<span class="material-symbols-outlined text-body-sm">chevron_right</span>
+<span>İstanbul</span>
+<span class="material-symbols-outlined text-body-sm">chevron_right</span>
+<span>Sarıyer / Tarabya</span>
+<span class="material-symbols-outlined text-body-sm">chevron_right</span>
+<span class="text-on-surface font-semibold">İlan No: #UCZ-982415</span>
+</div>
+<span class="font-headline-md text-primary font-bold">148.500.000 ₺</span>
+</div>
+<div class="grid grid-cols-12 gap-space-md h-96">
+<div class="col-span-8 bg-surface-container-high rounded-xl overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Ultra-luxurious triplex mansion in Tarabya Sariyer overlooking the Bosphorus strait, expansive terrace with infinity reflection pool, floor-to-ceiling panoramic bronze glass, manicured private pine grove garden at golden hour" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCULIVKJY02N8_lhphBbj3c8Gwt9qLGskadAVKL1CXGxspYfUa30QWTICl86NsBMOXtz0vKX6H9B0NZufIWS7uwZmFa-wos3tEBz9sCCjxPckN8TDnuTidX5BNK79-xihLh_QgrLpq410n4IYBxloILgh0vJrZ4rgwfUWXRGmWXUjKtXkhqxsb-URA_rTaymRhdj6yOwxJLQ480wAylXjDzfxKdnfhrLmwdOtqt428OL3CrdFL6EvB16A"/>
+</div>
+<div class="col-span-4 flex flex-col gap-space-sm">
+<div class="h-1/2 bg-surface-container rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Modern double-height luxury mansion living room with custom marble fireplace, Gaggenau kitchen visible in background, contemporary Scandinavian furniture and warm accent downlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCs1ZAvw4gG5fSomhzSUK4buR2JZYMSzs55jrZXAbv4dn4Y6_OFx9X2ChY6RM_AgBZuTfW9A8EOBw2qt55HIA8y9XEt3aBFpvpODm96k7apJLz9m140Vg3YGZCDpFfM9xbC_dxXvwGw4vCPtKyEi0NdLGdOhCCtJGsOHYLqV6RswIuGUWgx6ukx4OrhS1V__2FU31b68JS4f0LyvGEkelTmW9RwZazmymsVlCGoJZCLRYY9IGjpvPYFSg"/>
+</div>
+<div class="h-1/2 bg-surface-container-high rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Spacious private master suite with glass en-suite bath overlooking Istanbul Bosphorus water view, warm oak wood cladding and ambient architectural recessed lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFlA-p8Izl7qhuFuateEi5HbrtAw8mN9jjgDVGmUN8DZfhmZLPIvyckIh6-U0UGFrCM017QSEHQKGtMB-DgA6moyKXjewF0e0G63qXIfKJ3JD9d-487g1FL08rcHn0j9hjn95bcXuqsawtb8YlYGWXhj6NB0TzCxhJtflPchpzqKQ1wazrZEXy6FXdSPPd6BD0anpIKF6herSHfuNuinfAJ0suUkL545IGLp8RLHhdu3956KzumQE3Dw"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Fullscreen Interactive 3D Immersion Modal Experience -->
+<div class="fixed inset-0 z-50 flex flex-col bg-inverse-surface text-inverse-on-surface overflow-hidden" id="tour-modal">
+<!-- Top Modal Header Bar -->
+<header class="w-full h-18 bg-inverse-surface/95 backdrop-blur-xl px-margin flex items-center justify-between z-30 shrink-0 shadow-lg border-b-0">
+<!-- Left: Exit & Identity Badges -->
+<div class="flex items-center gap-space-md min-w-0">
+<a class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container-lowest/10 hover:bg-surface-container-lowest/20 text-inverse-on-surface transition-all shrink-0" href="#">
+<span class="material-symbols-outlined text-body-lg">arrow_back</span>
+<span class="font-label-lg text-label-lg font-bold hidden sm:inline">İlana Dön</span>
+</a>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-sm">
+<h1 class="font-headline-sm text-headline-sm text-surface-bright font-bold truncate">Tarabya Korusu ve Boğaz Manzaralı Özel Bahçeli Akıllı Tripleks</h1>
+<span class="hidden md:inline-flex items-center gap-space-xs px-space-xs py-0.5 rounded bg-tertiary-container/30 text-tertiary-fixed font-label-sm text-label-sm uppercase tracking-wide">
+<span class="material-symbols-outlined text-label-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+              Doğrulanmış Portföy
+            </span>
+</div>
+<div class="flex items-center gap-space-md text-surface-dim font-body-sm text-body-sm">
+<span class="font-mono">#UCZ-982415</span>
+<span class="hidden lg:inline">•</span>
+<span class="hidden lg:inline">Sarıyer, Tarabya Mahallesi</span>
+<span class="hidden lg:inline">•</span>
+<span class="hidden lg:inline font-semibold text-inverse-primary">450 m² Brüt / 395 m² Net</span>
+</div>
+</div>
+</div>
+<!-- Center: Switcher Tabs -->
+<nav class="hidden xl:flex items-center bg-surface-container-lowest/10 p-1 rounded-xl">
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg font-bold shadow-md transition-all" id="tab-3d" onclick="switchMode('3d')">
+<span class="material-symbols-outlined text-body-lg">view_in_ar</span>
+<span>3D Matterport Tur</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg text-surface-dim hover:text-surface-bright font-label-lg text-label-lg transition-all" id="tab-plan" onclick="switchMode('plan')">
+<span class="material-symbols-outlined text-body-lg">architecture</span>
+<span>Röleve &amp; Kat Planı</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg text-surface-dim hover:text-surface-bright font-label-lg text-label-lg transition-all" id="tab-drone" onclick="switchMode('drone')">
+<span class="material-symbols-outlined text-body-lg">flight</span>
+<span>4K Drone Çevre</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg text-surface-dim hover:text-surface-bright font-label-lg text-label-lg transition-all" id="tab-sun" onclick="switchMode('sun')">
+<span class="material-symbols-outlined text-body-lg">wb_sunny</span>
+<span>Güneş Simülasyonu</span>
+</button>
+</nav>
+<!-- Right: Floor Selector & Interactive Actions -->
+<div class="flex items-center gap-space-sm shrink-0">
+<!-- Floor Selector Dropdown -->
+<div class="relative">
+<select class="bg-surface-container-lowest/10 hover:bg-surface-container-lowest/20 text-surface-bright text-label-md font-label-md py-space-xs pl-space-md pr-space-xl rounded-lg appearance-none cursor-pointer focus:outline-none" id="floorSelector" onchange="changeFloor(this.value)">
+<option class="bg-inverse-surface text-surface-bright" value="floor-0">Bahçe Katı (140 m²)</option>
+<option class="bg-inverse-surface text-surface-bright" selected="" value="floor-1">Giriş Katı / Salon (150 m²)</option>
+<option class="bg-inverse-surface text-surface-bright" value="floor-2">1. Kat Süitler (160 m²)</option>
+<option class="bg-inverse-surface text-surface-bright" value="floor-all">Tüm Malikane (Dollhouse)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-surface-dim text-body-md">unfold_more</span>
+</div>
+<!-- Guided Live Consultant Tour Call -->
+<button class="hidden lg:flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container-high/20 hover:bg-surface-container-high/30 text-tertiary-fixed font-label-md text-label-md font-bold transition-all">
+<span class="material-symbols-outlined text-body-md">headset_mic</span>
+<span>Canlı Rehberli Gezinti</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-surface-container-lowest/10 hover:bg-surface-container-lowest/20 text-surface-bright flex items-center justify-center transition-all" title="Paylaş">
+<span class="material-symbols-outlined text-body-lg">share</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-surface-container-lowest/10 hover:bg-surface-container-lowest/20 text-surface-bright flex items-center justify-center transition-all" onclick="toggleSidePanel()" title="Mimari Plan Panelini Aç/Kapat">
+<span class="material-symbols-outlined text-body-lg">vertical_split</span>
+</button>
+</div>
+</header>
+<!-- Main Viewport Section (Spatial 3D Canvas + Overlays + Side Drawer) -->
+<div class="relative flex-1 w-full h-[calc(100vh-72px)] flex overflow-hidden">
+<!-- 3D Spatial Canvas Area -->
+<div class="relative flex-1 h-full bg-on-surface overflow-hidden cursor-grab active:cursor-grabbing select-none" id="viewport-3d">
+<!-- Photographic 3D Virtual Tour Render Background -->
+<div class="absolute inset-0 bg-cover bg-center transition-all duration-700 transform scale-100" data-alt="High-resolution panoramic luxury interior view of Tarabya triplex mansion grand living room with soaring 4.2 meter ceilings, Italian travertine marble floors, floor-to-ceiling glass panorama overlooking Istanbul Bosphorus and lush green pine forest, designer minimalist furniture, bronze accents and soft twilight natural lighting" id="tour-panorama" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCxtK2Wumy8ehH1tHTlSOOj-i57KcfzwIt8P_tJzgddy63Kekkuk8eY94doaOJoaSGEEfYhdUAtgeCSr5GbEXy1EJzMWQJoKcnfK-Hb8trCz1AedtAbN2z5LEh64VWB2-W8oUz4lno425G41YD12sAp5Vv5qCr1ajdwnzjWZ8RfDZtY_okXdWt2vsveyIe984hzYYeNRkcXUCGk-utgOqj2KS31dCEQgXBFOqmsmo3wVzEmdMGDOy2H_g')">
+<!-- Subtle vignette for architectural depth -->
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-transparent to-inverse-surface/40 pointer-events-none"></div>
+</div>
+<!-- 3D Spatial Interactive Hotspots (Pulsing Radar Markers) -->
+<!-- Hotspot 1: Mutfak -->
+<div class="absolute top-[48%] left-[24%] -translate-x-1/2 -translate-y-1/2 group cursor-pointer z-20" onclick="teleportRoom('kitchen')">
+<div class="relative flex items-center justify-center">
+<span class="absolute w-8 h-8 rounded-full bg-primary/40 animate-ping"></span>
+<div class="w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-xl transform transition-transform group-hover:scale-125">
+<span class="material-symbols-outlined text-label-md">arrow_forward</span>
+</div>
+<!-- Popover Tooltip -->
+<div class="absolute bottom-9 left-1/2 -translate-x-1/2 hidden group-hover:flex flex-col bg-inverse-surface/90 backdrop-blur-md px-space-md py-space-xs rounded-xl shadow-2xl min-w-56 pointer-events-none">
+<span class="font-label-sm text-label-sm text-tertiary-fixed uppercase tracking-wider font-bold">Alan Geçişi</span>
+<span class="font-headline-sm text-label-lg text-surface-bright font-bold">Ada Mutfak &amp; Kiler (32 m²)</span>
+<span class="font-body-sm text-body-sm text-surface-dim">Gaggenau 400 Serisi &amp; Şarap Mahzeni</span>
+</div>
+</div>
+</div>
+<!-- Hotspot 2: Kış Bahçesi & Teras -->
+<div class="absolute top-[42%] left-[68%] -translate-x-1/2 -translate-y-1/2 group cursor-pointer z-20" onclick="teleportRoom('terrace')">
+<div class="relative flex items-center justify-center">
+<span class="absolute w-8 h-8 rounded-full bg-tertiary/40 animate-ping"></span>
+<div class="w-7 h-7 rounded-full bg-tertiary-container text-on-tertiary flex items-center justify-center shadow-xl transform transition-transform group-hover:scale-125">
+<span class="material-symbols-outlined text-label-md">open_in_full</span>
+</div>
+<div class="absolute bottom-9 left-1/2 -translate-x-1/2 hidden group-hover:flex flex-col bg-inverse-surface/90 backdrop-blur-md px-space-md py-space-xs rounded-xl shadow-2xl min-w-60 pointer-events-none">
+<span class="font-label-sm text-label-sm text-tertiary-fixed uppercase tracking-wider font-bold">Manzara Noktası</span>
+<span class="font-headline-sm text-label-lg text-surface-bright font-bold">Şömineli Kış Bahçesi &amp; Teras</span>
+<span class="font-body-sm text-body-sm text-surface-dim">44.5 m² • Kesintisiz Tarabya Koyu</span>
+</div>
+</div>
+</div>
+<!-- Hotspot 3: Üst Kata Çıkış -->
+<div class="absolute top-[36%] left-[45%] -translate-x-1/2 -translate-y-1/2 group cursor-pointer z-20" onclick="teleportRoom('stairs')">
+<div class="relative flex items-center justify-center">
+<div class="w-6 h-6 rounded-full bg-surface-container-lowest/80 text-on-surface flex items-center justify-center shadow-xl transform transition-transform group-hover:scale-125">
+<span class="material-symbols-outlined text-label-md">arrow_upward</span>
+</div>
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2 hidden group-hover:flex flex-col bg-inverse-surface/90 backdrop-blur-md px-space-sm py-space-xs rounded-lg shadow-xl min-w-48 pointer-events-none">
+<span class="font-label-sm text-label-sm text-surface-dim font-bold uppercase">1. Kat Süitlerine Çıkış</span>
+<span class="font-body-sm text-body-sm text-surface-bright">Cam Korkuluklu Galeri</span>
+</div>
+</div>
+</div>
+<!-- Hotspot 4: Spa ve Bahçe Katı İniş -->
+<div class="absolute top-[64%] left-[15%] -translate-x-1/2 -translate-y-1/2 group cursor-pointer z-20" onclick="teleportRoom('spa')">
+<div class="relative flex items-center justify-center">
+<div class="w-6 h-6 rounded-full bg-surface-container-lowest/80 text-on-surface flex items-center justify-center shadow-xl transform transition-transform group-hover:scale-125">
+<span class="material-symbols-outlined text-label-md">arrow_downward</span>
+</div>
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2 hidden group-hover:flex flex-col bg-inverse-surface/90 backdrop-blur-md px-space-sm py-space-xs rounded-lg shadow-xl min-w-44 pointer-events-none">
+<span class="font-label-sm text-label-sm text-surface-dim font-bold uppercase">Bahçe &amp; Spa Katı</span>
+<span class="font-body-sm text-body-sm text-surface-bright">Nordic Sauna &amp; Havuz İnişi</span>
+</div>
+</div>
+</div>
+<!-- Interactive Spatial Laser Measurement Overlay Visual (Active Mode Demonstration) -->
+<div class="absolute top-[52%] left-[38%] w-64 pointer-events-none flex flex-col items-center" id="laser-measure">
+<div class="w-full flex items-center justify-between text-tertiary-fixed font-mono text-label-sm bg-inverse-surface/80 px-2 py-0.5 rounded shadow">
+<span>Laser Ölçüm</span>
+<span class="font-bold text-on-tertiary-container">↔ 9.42 m</span>
+</div>
+<div class="w-full h-0.5 bg-gradient-to-r from-tertiary via-tertiary-fixed to-tertiary opacity-90 shadow-[0_0_8px_#89f5e7]"></div>
+<div class="w-full flex justify-between">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed -mt-0.5"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed -mt-0.5"></span>
+</div>
+</div>
+<!-- In-Scene Floating Compass Indicator (Top Left) -->
+<div class="absolute top-6 left-6 z-10 flex items-center gap-space-sm bg-inverse-surface/80 backdrop-blur-md px-space-md py-space-xs rounded-xl shadow-lg">
+<div class="relative w-8 h-8 flex items-center justify-center">
+<span class="material-symbols-outlined text-headline-sm text-tertiary-fixed transform -rotate-45">explore</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-surface-dim">Baktığı Cephe</span>
+<span class="font-label-lg text-label-lg text-surface-bright font-bold">Güney - Doğu (G/D)</span>
+</div>
+</div>
+<!-- Bottom Left Room Spec Drawer HUD -->
+<div class="absolute bottom-6 left-6 z-10 hidden sm:flex flex-col bg-inverse-surface/85 backdrop-blur-md p-space-md rounded-2xl shadow-2xl max-w-sm">
+<div class="flex items-center justify-between gap-space-md pb-space-xs border-b border-surface-dim/20">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary-fixed font-bold">Canlı Konum</span>
+</div>
+<span class="font-label-sm text-label-sm text-surface-dim font-mono">Sensör: 6-Axis Lidar</span>
+</div>
+<h2 class="font-headline-md text-headline-sm text-surface-bright font-bold mt-space-xs">Galeri Boşluklu Salon</h2>
+<div class="grid grid-cols-2 gap-space-sm mt-space-sm font-body-sm text-body-sm">
+<div class="flex flex-col bg-surface-container-lowest/5 p-space-xs rounded-lg">
+<span class="text-surface-dim font-label-sm">Net Süpürülebilir</span>
+<span class="text-surface-bright font-bold text-label-lg">85.4 m²</span>
+</div>
+<div class="flex flex-col bg-surface-container-lowest/5 p-space-xs rounded-lg">
+<span class="text-surface-dim font-label-sm">Tavan Yüksekliği</span>
+<span class="text-surface-bright font-bold text-label-lg">4.20 metre</span>
+</div>
+<div class="flex flex-col bg-surface-container-lowest/5 p-space-xs rounded-lg">
+<span class="text-surface-dim font-label-sm">Zemin Kaplaması</span>
+<span class="text-surface-bright">Doğal İtalyan Traverten</span>
+</div>
+<div class="flex flex-col bg-surface-container-lowest/5 p-space-xs rounded-lg">
+<span class="text-surface-dim font-label-sm">Otomasyon</span>
+<span class="text-surface-bright">Control4 / KNX Akıllı</span>
+</div>
+</div>
+</div>
+<!-- Bottom Center Navigation Bar (Matterport Pro Tools Dock) -->
+<div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center bg-inverse-surface/90 backdrop-blur-xl px-space-sm py-space-xs rounded-2xl shadow-2xl gap-1">
+<button class="flex flex-col items-center gap-0.5 px-space-sm py-1.5 rounded-xl hover:bg-surface-container-lowest/15 text-surface-bright transition-all" id="btn-measure" onclick="toggleMeasure()" title="Lazer Mesafe Ölçer">
+<span class="material-symbols-outlined text-body-xl text-tertiary-fixed">straighten</span>
+<span class="font-label-sm text-[10px] tracking-tight">Ölçüm Yap</span>
+</button>
+<button class="flex flex-col items-center gap-0.5 px-space-sm py-1.5 rounded-xl hover:bg-surface-container-lowest/15 text-surface-bright transition-all" onclick="toggleSidePanel()" title="Kat Planı Mini Harita">
+<span class="material-symbols-outlined text-body-xl">map</span>
+<span class="font-label-sm text-[10px] tracking-tight">2D Plan</span>
+</button>
+<button class="flex flex-col items-center gap-0.5 px-space-sm py-1.5 rounded-xl hover:bg-surface-container-lowest/15 text-surface-bright transition-all" onclick="switchMode('dollhouse')" title="Dollhouse 3D Model Görünümü">
+<span class="material-symbols-outlined text-body-xl">deployed_code</span>
+<span class="font-label-sm text-[10px] tracking-tight">Dollhouse</span>
+</button>
+<div class="h-7 w-px bg-surface-dim/20 my-auto mx-1"></div>
+<button class="flex items-center gap-space-xs px-space-md py-2 rounded-xl bg-primary-container text-on-primary font-label-md text-label-md font-bold transition-all shadow-md" id="btn-play" onclick="toggleWalkthrough()" title="Otomatik Tur Oynat">
+<span class="material-symbols-outlined text-body-lg">play_arrow</span>
+<span class="hidden md:inline">Oto-Tur</span>
+</button>
+<div class="h-7 w-px bg-surface-dim/20 my-auto mx-1"></div>
+<button class="flex flex-col items-center gap-0.5 px-space-sm py-1.5 rounded-xl hover:bg-surface-container-lowest/15 text-surface-bright transition-all" title="WebXR / Sanal Gerçeklik Gözlüğü Modu">
+<span class="material-symbols-outlined text-body-xl">vrpano</span>
+<span class="font-label-sm text-[10px] tracking-tight">VR Modu</span>
+</button>
+<button class="flex flex-col items-center gap-0.5 px-space-sm py-1.5 rounded-xl hover:bg-surface-container-lowest/15 text-surface-bright transition-all" title="Görüş Açısı (FOV) ve Lens Ayarı">
+<span class="material-symbols-outlined text-body-xl">center_focus_strong</span>
+<span class="font-label-sm text-[10px] tracking-tight">FOV 90°</span>
+</button>
+<button class="flex flex-col items-center gap-0.5 px-space-sm py-1.5 rounded-xl hover:bg-surface-container-lowest/15 text-surface-bright transition-all" onclick="toggleFullscreen()" title="Tam Ekran">
+<span class="material-symbols-outlined text-body-xl">fullscreen</span>
+<span class="font-label-sm text-[10px] tracking-tight">Tam Ekran</span>
+</button>
+</div>
+<!-- Quick Advisor Micro-Floating Pill (Bottom Right) -->
+<div class="absolute bottom-6 right-6 z-20 hidden md:flex items-center gap-space-sm bg-inverse-surface/90 backdrop-blur-xl p-space-xs pl-space-sm rounded-2xl shadow-2xl">
+<div class="relative">
+<img class="w-11 h-11 rounded-xl object-cover" data-alt="Professional headshot of senior luxury real estate director Selim Erdem wearing tailored charcoal navy suit with warm confident expression against architectural background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCk1fNaBOsLIUc0OEc5Ox7io7ZQ9lWPgSyE_hgQ4FkM7TpTfUnxo-Ai-wv5gSxzM4BMxzWyf22uze7jshULmsDZ6jjP-Nawt-LKwnVT73cdMoQrZydb2HNeNoXzEJwYKL71x0nuY8pQC03xniZXMG_nrfBrxPBiXyhGqRbKBWbqwpmugirKnxwrqyU8BpjMRXZO-k9RGmiurkoLVni9CZ76ZJ5Butca_q_POWPxy5VNdHSk-n6SjmAiAA"/>
+<span class="w-3 h-3 rounded-full bg-tertiary absolute -bottom-0.5 -right-0.5 ring-2 ring-inverse-surface"></span>
+</div>
+<div class="flex flex-col pr-space-xs">
+<span class="font-label-md text-label-md text-surface-bright font-bold">Selim Erdem</span>
+<span class="font-label-sm text-[11px] text-surface-dim">Kıdemli Gayrimenkul Direktörü</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="px-space-sm py-space-xs rounded-xl bg-primary-container hover:bg-primary text-on-primary font-label-sm text-label-sm font-bold flex items-center gap-1 transition-all">
+<span class="material-symbols-outlined text-body-md">videocam</span>
+<span>Canlı Gez</span>
+</button>
+<button class="w-9 h-9 rounded-xl bg-surface-container-lowest/10 hover:bg-surface-container-lowest/20 text-tertiary-fixed flex items-center justify-center transition-all" title="WhatsApp ile İletişim">
+<span class="material-symbols-outlined text-body-lg">chat</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Right-hand Collapsible Architectural Panel (Kat Planı & Röleve Analizi Drawer) -->
+<aside class="w-96 shrink-0 h-full bg-surface-container-lowest text-on-surface flex flex-col z-30 shadow-2xl transition-all duration-300" id="architectural-panel">
+<!-- Panel Header -->
+<div class="p-space-md bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-headline-sm">floor</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold">Mimari Kat Planı</h3>
+<p class="font-label-sm text-label-sm text-secondary">Giriş Katı Röleve &amp; Net Alanlar</p>
+</div>
+</div>
+<button class="w-8 h-8 rounded-lg bg-surface-container-high hover:bg-surface-container-highest flex items-center justify-center text-secondary" onclick="toggleSidePanel()">
+<span class="material-symbols-outlined text-body-lg">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-space-md flex flex-col gap-space-lg">
+<!-- Blueprint 2D Architectural Vector Diagram Mockup -->
+<div class="w-full bg-surface-container-low rounded-xl p-space-md flex flex-col items-center justify-center relative overflow-hidden">
+<div class="w-full flex items-center justify-between text-secondary font-label-sm pb-space-xs">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-tertiary"></span> Ölçek: 1/50</span>
+<span class="font-mono">Rev: 2024.11-CAD</span>
+</div>
+<!-- SVG Blueprint Scheme of Floor -->
+<svg class="w-full h-44 my-space-xs text-on-surface" fill="none" viewbox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+<!-- Outer boundary walls -->
+<rect fill="#F8FAFC" height="180" rx="4" stroke="currentColor" stroke-dasharray="0" stroke-width="2.5" width="300" x="10" y="10"></rect>
+<!-- Room partitions -->
+<line stroke="currentColor" stroke-width="1.8" x1="180" x2="180" y1="10" y2="190"></line>
+<line stroke="currentColor" stroke-width="1.8" x1="10" x2="180" y1="90" y2="90"></line>
+<line stroke="currentColor" stroke-width="1.8" x1="180" x2="310" y1="110" y2="110"></line>
+<!-- Salon (Current active area highlight) -->
+<rect fill="#00655C" fill-opacity="0.12" height="94" width="124" x="183" y="13"></rect>
+<text fill="#00655C" font-size="11" font-weight="700" text-anchor="middle" x="245" y="55">SALON</text>
+<text fill="#565D79" font-size="9" text-anchor="middle" x="245" y="70">85.4 m²</text>
+<!-- Active camera location indicator pin -->
+<circle cx="245" cy="80" fill="#DC2626" r="5"></circle>
+<circle class="animate-spin" cx="245" cy="80" r="10" stroke="#DC2626" stroke-dasharray="2 2" stroke-width="1.5"></circle>
+<!-- Kitchen -->
+<rect fill="#F1F5F9" height="74" width="164" x="13" y="13"></rect>
+<text fill="#131B2E" font-size="10" font-weight="600" text-anchor="middle" x="95" y="48">ADA MUTFAK</text>
+<text fill="#565D79" font-size="8.5" text-anchor="middle" x="95" y="62">32.0 m²</text>
+<!-- Terrace / Winter Garden -->
+<rect fill="#F8FAFC" height="74" width="124" x="183" y="113"></rect>
+<text fill="#131B2E" font-size="10" font-weight="600" text-anchor="middle" x="245" y="148">TERAS BAHÇE</text>
+<text fill="#565D79" font-size="8.5" text-anchor="middle" x="245" y="162">44.5 m²</text>
+<!-- Entry / Foyer -->
+<text fill="#131B2E" font-size="10" font-weight="600" text-anchor="middle" x="95" y="145">ANTRE &amp; GALERİ</text>
+<text fill="#565D79" font-size="8.5" text-anchor="middle" x="95" y="160">28.1 m²</text>
+<!-- Wall measurement annotations -->
+<path d="M 183 102 L 307 102" marker-end="dot" marker-start="dot" stroke="#00655C" stroke-width="1"></path>
+<text fill="#00655C" font-family="monospace" font-size="7.5" text-anchor="middle" x="245" y="99">9.40 m</text>
+</svg>
+<span class="font-body-sm text-body-sm text-secondary text-center mt-1">Harita üzerindeki odalara tıklayarak anında ışınlanabilirsiniz.</span>
+</div>
+<!-- Room Navigation Interactive List -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Bu Kattaki Odalar</span>
+<button class="flex items-center justify-between p-space-sm rounded-xl bg-tertiary-container/15 text-on-surface hover:bg-tertiary-container/25 transition-all text-left" onclick="teleportRoom('living')">
+<div class="flex items-center gap-space-sm">
+<span class="w-3 h-3 rounded-full bg-tertiary shrink-0"></span>
+<div>
+<span class="font-label-lg text-label-lg font-bold block text-tertiary">Galeri Boşluklu Salon (Mevcut)</span>
+<span class="font-body-sm text-body-sm text-secondary">Tavan: 4.20 m • Boğaz Cephesi</span>
+</div>
+</div>
+<span class="font-mono font-bold text-label-md">85.4 m²</span>
+</button>
+<button class="flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container transition-all text-left" onclick="teleportRoom('kitchen')">
+<div class="flex items-center gap-space-sm">
+<span class="w-3 h-3 rounded-full bg-secondary shrink-0"></span>
+<div>
+<span class="font-label-lg text-label-lg font-bold block">Ada Tasarım Mutfak</span>
+<span class="font-body-sm text-body-sm text-secondary">Gaggenau Donanımlı &amp; Kilerli</span>
+</div>
+</div>
+<span class="font-mono font-bold text-label-md">32.0 m²</span>
+</button>
+<button class="flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container transition-all text-left" onclick="teleportRoom('terrace')">
+<div class="flex items-center gap-space-sm">
+<span class="w-3 h-3 rounded-full bg-secondary shrink-0"></span>
+<div>
+<span class="font-label-lg text-label-lg font-bold block">Özel Kış Bahçesi Terası</span>
+<span class="font-body-sm text-body-sm text-secondary">Isıtmalı Mermer Zemin &amp; Şömine</span>
+</div>
+</div>
+<span class="font-mono font-bold text-label-md">44.5 m²</span>
+</button>
+<button class="flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container transition-all text-left" onclick="teleportRoom('foyer')">
+<div class="flex items-center gap-space-sm">
+<span class="w-3 h-3 rounded-full bg-secondary shrink-0"></span>
+<div>
+<span class="font-label-lg text-label-lg font-bold block">Giriş Holü &amp; Vestiyer Odası</span>
+<span class="font-body-sm text-body-sm text-secondary">Güvenlik Kontrol Paneli Odası</span>
+</div>
+</div>
+<span class="font-mono font-bold text-label-md">28.1 m²</span>
+</button>
+</div>
+<!-- SPK Certified Laser Measurements Matrix -->
+<div class="flex flex-col gap-space-xs bg-surface-container-low p-space-md rounded-xl">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">SPK Lisanslı Lazer Röleve</span>
+<span class="material-symbols-outlined text-tertiary text-body-md">verified</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">TMMOB onaylı Leica 3D Disto lazer tarayıcı ile taranmış milimetrik süpürülebilir net ölçümlerdir.</p>
+<div class="grid grid-cols-2 gap-space-xs mt-space-xs font-mono text-body-sm">
+<div class="bg-surface-container-lowest p-space-xs rounded flex justify-between">
+<span class="text-secondary">Duvar A:</span>
+<span class="font-bold">9.40 m</span>
+</div>
+<div class="bg-surface-container-lowest p-space-xs rounded flex justify-between">
+<span class="text-secondary">Duvar B:</span>
+<span class="font-bold">6.80 m</span>
+</div>
+<div class="bg-surface-container-lowest p-space-xs rounded flex justify-between">
+<span class="text-secondary">Tavan H:</span>
+<span class="font-bold">4.20 m</span>
+</div>
+<div class="bg-surface-container-lowest p-space-xs rounded flex justify-between">
+<span class="text-secondary">Hacim:</span>
+<span class="font-bold">268.6 m³</span>
+</div>
+</div>
+</div>
+<!-- PDF Floor Plan & Cad Download -->
+<div class="flex items-center gap-space-sm pt-space-xs pb-space-sm">
+<a class="flex-1 flex items-center justify-center gap-space-xs bg-surface-container hover:bg-surface-container-high py-space-sm rounded-lg text-on-surface font-label-md font-bold transition-colors" href="#">
+<span class="material-symbols-outlined text-body-md">picture_as_pdf</span>
+<span>Kat Planı PDF İndir</span>
+</a>
+<button class="w-10 h-10 rounded-lg bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-secondary" title="Röleve CAD Dosyasını Talep Et">
+<span class="material-symbols-outlined text-body-md">download_for_offline</span>
+</button>
+</div>
+</div>
+<!-- Sticky Footer of Panel: Direct Consultation Booking -->
+<div class="p-space-md bg-surface-container-high/50 flex flex-col gap-space-xs">
+<button class="w-full py-space-sm bg-primary-container hover:bg-primary text-on-primary rounded-xl font-label-lg text-label-lg font-bold transition-all shadow-md flex items-center justify-center gap-space-xs">
+<span class="material-symbols-outlined text-body-lg">calendar_month</span>
+<span>Özel Yer Gösterme Randevusu Al</span>
+</button>
+<span class="font-body-sm text-[11px] text-secondary text-center">Gizlilik sözleşmesi kapsamında VIP portföy sunumu</span>
+</div>
+</aside>
+</div>
+</div>
+<!-- Inline Client-side Micro-Interaction Script -->
+<script>
+    function toggleSidePanel() {
+      const panel = document.getElementById('architectural-panel');
+      if (panel.classList.contains('hidden')) {
+        panel.classList.remove('hidden');
+      } else {
+        panel.classList.add('hidden');
+      }
+    }
+
+    function toggleMeasure() {
+      const laser = document.getElementById('laser-measure');
+      if (laser.classList.contains('hidden')) {
+        laser.classList.remove('hidden');
+      } else {
+        laser.classList.add('hidden');
+      }
+    }
+
+    function switchMode(mode) {
+      const tabs = ['3d', 'plan', 'drone', 'sun'];
+      tabs.forEach(tab => {
+        const btn = document.getElementById('tab-' + tab);
+        if (btn) {
+          if (tab === mode) {
+            btn.className = "flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg font-bold shadow-md transition-all";
+          } else {
+            btn.className = "flex items-center gap-space-xs px-space-md py-space-xs rounded-lg text-surface-dim hover:text-surface-bright font-label-lg text-label-lg transition-all";
+          }
+        }
+      });
+      if (mode === 'plan') {
+        const panel = document.getElementById('architectural-panel');
+        if (panel) panel.classList.remove('hidden');
+      }
+    }
+
+    function toggleWalkthrough() {
+      const btn = document.getElementById('btn-play');
+      const panorama = document.getElementById('tour-panorama');
+      if (btn.innerText.includes('Oto-Tur')) {
+        btn.innerHTML = '<span class="material-symbols-outlined text-body-lg">pause</span><span class="hidden md:inline">Durdur</span>';
+        btn.classList.add('bg-tertiary-container');
+        panorama.classList.add('scale-105');
+      } else {
+        btn.innerHTML = '<span class="material-symbols-outlined text-body-lg">play_arrow</span><span class="hidden md:inline">Oto-Tur</span>';
+        btn.classList.remove('bg-tertiary-container');
+        panorama.classList.remove('scale-105');
+      }
+    }
+
+    function teleportRoom(roomId) {
+      const panorama = document.getElementById('tour-panorama');
+      panorama.style.opacity = '0.4';
+      setTimeout(() => {
+        panorama.style.opacity = '1';
+      }, 300);
+    }
+
+    function changeFloor(floor) {
+      const panorama = document.getElementById('tour-panorama');
+      panorama.style.opacity = '0.3';
+      setTimeout(() => {
+        panorama.style.opacity = '1';
+      }, 400);
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+  </script>
+</div></main><footer class="w-full bg-inverse-surface text-inverse-on-surface mt-space-2xl"><div class="max-w-7xl mx-auto px-margin py-space-2xl"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-xl pb-space-xl border-b border-surface-dim/10"><div class="lg:col-span-2 flex flex-col gap-space-md"><div class="flex items-center gap-space-sm"><div class="w-10 h-10 rounded-lg bg-surface-container-lowest/10 flex items-center justify-center"><span class="material-symbols-outlined text-inverse-primary text-headline-sm">domain</span></div><span class="font-headline-sm text-headline-sm uppercase tracking-tight text-surface-bright font-bold">ÜÇÜZLER EMLAK</span></div><p class="font-body-md text-body-md text-surface-dim/80 max-w-sm">Lüks konut, kurumsal gayrimenkul ve modern bina yönetimi danışmanlığında Sotheby's standartlarında şeffaf, güvenilir ve prestijli çözümler.</p><div class="flex items-center gap-space-sm mt-space-sm"><span class="material-symbols-outlined text-tertiary-fixed">verified_user</span><span class="font-label-md text-label-md text-surface-dim">Taşınmaz Ticareti Yetki Belgesi: No 3401928</span></div><div class="flex items-center gap-space-sm"><a class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-lowest/10 text-surface-bright hover:bg-surface-container-lowest/20 transition-colors" href="tel:+908503000000"><span class="material-symbols-outlined text-tertiary-fixed">support_agent</span><span class="font-label-lg text-label-lg font-bold">+90 850 300 00 00</span></a></div></div><div class="flex flex-col gap-space-sm"><span class="font-headline-sm text-headline-sm text-surface-bright mb-space-xs font-semibold">Portföy</span><a class="font-body-md text-body-md text-surface-dim/80 hover:text-surface-bright transition-colors" data-path="satilik-portfoy" href="#">Lüks Konut &amp; Rezidans</a><a class="font-body-md text-body-md text-surface-dim/80 hover:text-surface-bright transition-colors" data-path="kiralik-portfoy" href="#">Kiralık Daire &amp; Villa</a><a class="font-body-md text-body-md text-surface-dim/80 hover:text-surface-bright transition-colors" data-path="ticari-gayrimenkul" href="#">Ticari Gayrimenkul &amp; Plaza</a><a class="font-body-md text-body-md text-surface-dim/80 hover:text-surface-bright transition-colors" data-path="arsa-arazi" href="#">Yatırımlık Arsa &amp; Proje Alanı</a><a class="font-body-md text-body-md text-surface-dim/80 hover:text-surface-bright transition-colors" data-path="markali-projeler" href="#">Markalı Prestij Projeleri</a></div><div class="flex flex-col gap-space-sm"><span class="font-headline-sm text-headline-sm text-surface-bright mb-space-xs font-semibold">Hizmetlerimiz</span><a class="font-body-md text-body-md text-surface-dim/80 hover:text-surface-bright transition-colors" data-path="bina-yonetimi" href="#">Site &amp; Tesis Yönetimi</a><a class="font-body-md text-body-md text-surface-dim/80 hover:text-surface-bright transition-colors" data-path="hukuki-danismanlik" href="#">Tapu &amp; Gayrimenkul Hukuku</a><a class="font-body-md text-body-md text-surface-dim/80 hover:text-surface-bright transition-colors" data-path="ekspertiz-degerleme" href="#">Ekspertiz ve Değerleme</a><a class="font-body-md text-body-md text-surface-dim/80 hover:text-surface-bright transition-colors" data-path="mulk-yonetimi" href="#">Özel Varlık &amp; Portföy Yönetimi</a><a class="font-body-md text-body-md text-surface-dim/80 hover:text-surface-bright transition-colors" data-path="danismanlarimiz" href="#">Uzman Danışman Ekibimiz</a></div><div class="flex flex-col gap-space-sm"><span class="font-headline-sm text-headline-sm text-surface-bright mb-space-xs font-semibold">Kurumsal &amp; Destek</span><a class="font-body-md text-body-md text-surface-dim/80 hover:text-surface-bright transition-colors" data-path="kurumsal" href="#">Hakkımızda</a><a class="font-body-md text-body-md text-surface-dim/80 hover:text-surface-bright transition-colors" data-path="iletisim" href="#">İletişim &amp; Lokasyonlar</a><a class="font-body-md text-body-md text-surface-dim/80 hover:text-surface-bright transition-colors" data-path="gizlilik-kvkk" href="#">KVKK Aydınlatma Metni</a><a class="font-body-md text-body-md text-surface-dim/80 hover:text-surface-bright transition-colors" data-path="cerez-politikasi" href="#">Çerez Politikası</a><a class="font-body-md text-body-md text-surface-dim/80 hover:text-surface-bright transition-colors" data-path="kullanim-kosullari" href="#">Kullanım Şartları</a></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md"><span class="font-body-sm text-body-sm text-surface-dim/60">© 2024 Üçüzler Emlak Danışmanlığı &amp; Bina Yönetimi A.Ş. Tüm hakları saklıdır. ucuzlerbinayonetimi.com</span><div class="flex items-center gap-space-md"><span class="font-body-sm text-body-sm text-surface-dim/60">İstanbul | Ankara | Bodrum | İzmir</span></div></div></div></footer></body></html>

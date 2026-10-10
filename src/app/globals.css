@@ -1,26 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-surface-container-lowest: #ffffff;
+  --color-on-error-container: #93000a;
+  --color-secondary-fixed: #dbe1ff;
+  --color-surface-container: #eaedff;
+  --color-primary-fixed: #ffdad6;
+  --color-secondary: #565d79;
+  --color-inverse-primary: #ffb4ab;
+  --color-outline: #916f6b;
+  --color-surface-dim: #d2d9f4;
+  --color-on-surface: #131b2e;
+  --color-surface: #faf8ff;
+  --color-on-primary-container: #fff6f5;
+  --color-background: #faf8ff;
+  --color-surface-bright: #faf8ff;
+  --color-on-background: #131b2e;
+  --color-outline-variant: #e6bdb8;
+  --color-on-secondary-fixed-variant: #3e4660;
+  --color-on-secondary: #ffffff;
+  --color-on-tertiary-container: #ddfff9;
+  --color-primary: #b70011;
+  --color-secondary-fixed-dim: #bec5e5;
+  --color-on-secondary-container: #5a627e;
+  --color-on-surface-variant: #5c403c;
+  --color-on-tertiary: #ffffff;
+  --color-on-primary: #ffffff;
+  --color-inverse-surface: #283044;
+  --color-tertiary: #00655c;
+  --color-primary-container: #dc2626;
+  --color-primary-fixed-dim: #ffb4ab;
+  --color-on-tertiary-fixed-variant: #005049;
+  --color-surface-container-high: #e2e7ff;
+  --color-tertiary-fixed: #89f5e7;
+  --color-tertiary-fixed-dim: #6bd8cb;
+  --color-on-tertiary-fixed: #00201d;
+  --color-on-primary-fixed-variant: #93000b;
+  --color-inverse-on-surface: #eef0ff;
+  --color-surface-variant: #dae2fd;
+  --color-on-secondary-fixed: #131a33;
+  --color-tertiary-container: #008075;
+  --color-error-container: #ffdad6;
+  --color-secondary-container: #d8deff;
+  --color-surface-tint: #bf0715;
+  --color-surface-container-highest: #dae2fd;
+  --color-on-error: #ffffff;
+  --color-error: #ba1a1a;
+  --color-on-primary-fixed: #410002;
+  --color-surface-container-low: #f2f3ff;
+  
+  --spacing-space-xl: 2.5rem;
+  --spacing-space-md: 1rem;
+  --spacing-gutter: 1.5rem;
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-2xl: 4rem;
+  --spacing-space-lg: 1.5rem;
+  --spacing-margin-mobile: 1rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-margin: 2.5rem;
+  --spacing-gutter-mobile: 0.75rem;
+
+  --font-body-md: "Plus Jakarta Sans", sans-serif;
+  --font-display-hero: "Plus Jakarta Sans", sans-serif;
+  --font-label-md: "Plus Jakarta Sans", sans-serif;
+  --font-headline-lg: "Plus Jakarta Sans", sans-serif;
+  --font-body-sm: "Plus Jakarta Sans", sans-serif;
+  --font-headline-md: "Plus Jakarta Sans", sans-serif;
+  --font-headline-xl-mobile: "Plus Jakarta Sans", sans-serif;
+  --font-headline-xl: "Plus Jakarta Sans", sans-serif;
+  --font-headline-sm: "Plus Jakarta Sans", sans-serif;
+  --font-display-hero-mobile: "Plus Jakarta Sans", sans-serif;
+  --font-label-sm: "Plus Jakarta Sans", sans-serif;
+  --font-body-lg: "Plus Jakarta Sans", sans-serif;
+  --font-body-xl: "Plus Jakarta Sans", sans-serif;
+  --font-label-lg: "Plus Jakarta Sans", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-body-md);
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
