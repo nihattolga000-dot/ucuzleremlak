@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { MapContainer, TileLayer, Marker, useMap, GeoJSON } from 'react-leaflet';
-import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 
 delete (L.Icon.Default.prototype as any)._getIconUrl;

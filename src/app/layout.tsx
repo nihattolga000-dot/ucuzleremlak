@@ -1,24 +1,31 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-plus-jakarta-sans",
-  weight: ["400", "500", "600", "700", "800"],
-});
+import CookieBanner from "@/components/CookieBanner";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 
 export const metadata: Metadata = {
   title: {
     template: "%s | Üçüzler Emlak Lüks Gayrimenkul",
-    default: "Üçüzler Emlak | Türkiye'nin Lüks Gayrimenkul Platformu",
+    default: "Üçüzler Emlak | Kayseri'nin Lider Gayrimenkul Platformu",
   },
-  description: "Türkiye'nin en seçkin gayrimenkul, yalı, villa ve ticari mülk portföyü. Güvenilir ve premium emlak danışmanlığı hizmetleri.",
-  keywords: ["emlak", "lüks emlak", "gayrimenkul", "villa", "yalı", "boğaz manzaralı", "istanbul", "satılık", "kiralık"],
+  description: "Kayseri'nin en seçkin gayrimenkul, lüks konut, villa, arsa ve ticari mülk portföyü. Üçüzler Emlak güvencesiyle şeffaf ve profesyonel gayrimenkul danışmanlığı.",
+  keywords: [
+    "kayseri emlak",
+    "kayseri satılık daire",
+    "melikgazi satılık daire",
+    "talas kiralık daire",
+    "kocasinan emlak",
+    "kayseri lüks konut",
+    "üçüzler emlak",
+    "kayseri villa",
+    "kayseri satılık arsa",
+    "bina yönetimi kayseri",
+    "kayseri gayrimenkul danışmanı"
+  ],
   authors: [{ name: "Üçüzler Emlak" }],
   openGraph: {
-    title: "Üçüzler Emlak | Lüks Gayrimenkul Platformu",
-    description: "Türkiye'nin en seçkin gayrimenkul portföyü.",
+    title: "Üçüzler Emlak | Kayseri Gayrimenkul & Bina Yönetimi",
+    description: "Kayseri genelinde satılık daire, lüks villa, ticari gayrimenkul ve bina yönetimi hizmetleri.",
     url: "https://ucuzleremlak.com",
     siteName: "Üçüzler Emlak",
     images: [
@@ -26,7 +33,7 @@ export const metadata: Metadata = {
         url: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
         width: 1200,
         height: 630,
-        alt: "Üçüzler Emlak Lüks Villa",
+        alt: "Üçüzler Emlak Kayseri",
       },
     ],
     locale: "tr_TR",
@@ -38,12 +45,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="tr"
-      className={`${plusJakartaSans.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
       <head>
-        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+        <link rel="stylesheet" href="/leaflet/leaflet.css" />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <CookieBanner />
+        <FloatingWhatsApp />
+      </body>
     </html>
   );
 }

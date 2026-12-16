@@ -3,13 +3,45 @@ import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
 import PropertyTabs from '@/components/PropertyTabs';
 import PropertyGallery from '@/components/PropertyGallery';
+import { TopShareActions, ContactCardActions } from '@/components/PropertyDetailActions';
+import RelatedProperties from '@/components/RelatedProperties';
+import SiteHeader from '@/components/SiteHeader';
+import SiteFooter from '@/components/SiteFooter';
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const property = await prisma.property.findUnique({ where: { id } });
+  if (!property) {
+    return {
+      title: 'İlan Detayı | Üçüzler Emlak',
+      description: 'Üçüzler Emlak güvencesiyle satılık / kiralık lüks gayrimenkul detayları.',
+    };
+  }
+
+  const title = `${property.title} | Üçüzler Emlak`;
+  const description = property.description
+    ? property.description.substring(0, 155)
+    : `${property.location} - ${property.bedrooms} - ${property.area} m²`;
+  const images = property.coverImage ? [property.coverImage] : [];
+
   return {
-    title: property ? `${property.title} | Üçüzler Emlak` : 'İlan Detayı | Üçüzler Emlak',
-    description: property ? property.description.substring(0, 155) : 'Üçüzler Emlak güvencesiyle satılık / kiralık lüks gayrimenkul detayları.',
+    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://ucuzleremlak.com'),
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: 'website',
+      locale: 'tr_TR',
+      siteName: 'Üçüzler Emlak',
+      images,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images,
+    },
   };
 }
 
@@ -19,6 +51,20 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     where: { id },
     include: { images: true },
   });
+
+  const relatedProperties = property
+    ? await prisma.property.findMany({
+        where: {
+          id: { not: id },
+          OR: [
+            { type: property.type },
+            { status: property.status },
+          ],
+        },
+        take: 3,
+        orderBy: { createdAt: 'desc' },
+      })
+    : [];
 
   if (!property) {
     return (
@@ -43,134 +89,190 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const currencySymbol = property.currency === 'TRY' ? 'TL' : property.currency === 'USD' ? '$' : '€';
 
   return (
-    <div className="min-h-screen bg-white font-sans text-sm text-[#333]">
+    <div className="min-h-screen bg-[#faf8ff] text-[#131b2e] flex flex-col">
+      <SiteHeader />
 
-      {/* Navbar */}
-      <header className="bg-white border-b border-gray-200">
-        <div className="max-w-[1200px] mx-auto px-4 h-14 flex items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="font-bold text-[#0059ab] uppercase tracking-tight text-lg">Üçüzler Emlak</span>
-          </Link>
-          <nav className="hidden md:flex items-center gap-6 text-sm text-gray-600">
-            <Link href="/" className="hover:text-[#0059ab] transition-colors">Bana Özel</Link>
-            <Link href="/" className="hover:text-[#0059ab] transition-colors">İlan Ver</Link>
-          </nav>
-        </div>
-      </header>
-
-      {/* Breadcrumb */}
-      <div className="border-b border-[#e5e5e5] bg-[#f8f8f8]">
-        <div className="max-w-[1200px] mx-auto px-4 py-2 flex items-center gap-2 text-xs text-[#0059ab]">
-          <Link href="/" className="hover:underline">Emlak</Link>
-          <span className="text-gray-400">›</span>
-          <Link href="/" className="hover:underline">{property.type}</Link>
-          <span className="text-gray-400">›</span>
-          <Link href="/" className="hover:underline">{property.status}</Link>
-          <span className="text-gray-400">›</span>
-          <span className="text-gray-600">{property.location}</span>
+      {/* Breadcrumb Bar */}
+      <div className="bg-white border-b border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 text-slate-500">
+            <Link href="/" className="hover:text-[#b70011] transition-colors font-medium">Ana Sayfa</Link>
+            <span className="material-symbols-outlined text-[14px] text-slate-400">chevron_right</span>
+            <Link href={`/?type=${encodeURIComponent(property.type)}#detayli-filtre`} className="hover:text-[#b70011] transition-colors font-medium">{property.type}</Link>
+            <span className="material-symbols-outlined text-[14px] text-slate-400">chevron_right</span>
+            <Link href={`/?status=${encodeURIComponent(property.status)}#detayli-filtre`} className="hover:text-[#b70011] transition-colors font-medium">{property.status}</Link>
+            <span className="material-symbols-outlined text-[14px] text-slate-400">chevron_right</span>
+            <span className="text-slate-900 font-semibold truncate max-w-[220px] sm:max-w-none">{property.location}</span>
+          </div>
+          <div className="flex items-center gap-2 text-slate-500">
+            <span>İlan No:</span>
+            <span className="font-mono font-bold text-[#b70011] bg-rose-50 px-2 py-0.5 rounded-md border border-rose-100">
+              {property.propertyNo}
+            </span>
+          </div>
         </div>
       </div>
 
-      <div className="max-w-[1200px] mx-auto px-4 py-4">
-
-        {/* Title and Top Actions */}
-        <div className="flex flex-col md:flex-row justify-between items-start mb-4">
-          <h1 className="text-xl font-normal text-[#333] uppercase w-full md:w-3/4 leading-tight mb-3 md:mb-0">
-            {property.title}
-          </h1>
-          <div className="flex items-center gap-4 text-[#0059ab] text-xs font-medium shrink-0">
-            <button className="flex items-center gap-1 hover:underline">
-              <span className="material-symbols-outlined text-[16px] text-[#999]">star</span> Favorilerime Ekle
-            </button>
-            <button className="flex items-center gap-1 hover:underline">
-              <span className="material-symbols-outlined text-[16px] text-[#999]">print</span> Yazdır
-            </button>
-            <div className="flex items-center gap-1">
-              <span className="w-5 h-5 bg-[#3b5998] text-white flex items-center justify-center rounded-sm cursor-pointer font-bold text-xs">f</span>
-              <span className="w-5 h-5 bg-black text-white flex items-center justify-center rounded-sm cursor-pointer font-bold text-xs">X</span>
-              <span className="w-5 h-5 bg-[#999] text-white flex items-center justify-center rounded-sm cursor-pointer material-symbols-outlined text-[14px]">mail</span>
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Hero Header: Title, Location, Price & Actions */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div className="space-y-3 max-w-3xl">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className={`px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase ${
+                property.status === 'Satılık'
+                  ? 'bg-[#b70011] text-white'
+                  : 'bg-amber-500 text-white'
+              }`}>
+                {property.status}
+              </span>
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white">
+                {property.type}
+              </span>
+              {property.titleStatus && (
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
+                  <span className="material-symbols-outlined text-[14px]">verified</span>
+                  {property.titleStatus}
+                </span>
+              )}
+              {property.isExclusive && (
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1">
+                  <span className="material-symbols-outlined text-[14px]">workspace_premium</span>
+                  Tek Yetkili
+                </span>
+              )}
             </div>
+
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#131b2e] tracking-tight leading-tight">
+              {property.title}
+            </h1>
+
+            <div className="flex flex-wrap items-center gap-4 text-sm text-slate-600">
+              <span className="flex items-center gap-1.5 font-medium text-slate-700">
+                <span className="material-symbols-outlined text-[18px] text-[#b70011]">location_on</span>
+                {property.location}
+              </span>
+              <span className="text-slate-300">•</span>
+              <span className="flex items-center gap-1.5 text-slate-500">
+                <span className="material-symbols-outlined text-[17px]">calendar_today</span>
+                {new Date(property.createdAt).toLocaleDateString('tr-TR', { day: '2-digit', month: 'long', year: 'numeric' })}
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between gap-3 shrink-0">
+            <div className="text-3xl sm:text-4xl font-extrabold text-[#b70011] tracking-tight">
+              {property.price.toLocaleString('tr-TR')} <span className="text-xl font-bold">{currencySymbol}</span>
+            </div>
+            <TopShareActions
+              id={property.id}
+              title={property.title}
+              propertyNo={property.propertyNo}
+              priceText={`${property.price.toLocaleString('tr-TR')} ${currencySymbol}`}
+            />
           </div>
         </div>
 
-        {/* Top Content */}
-        <div className="flex flex-col lg:flex-row gap-4 mb-6">
-
-          {/* Left: Gallery */}
-          <PropertyGallery images={allImages} title={property.title} />
-
-          {/* Middle: Details Table */}
-          <div className="w-full lg:flex-1 pl-0 lg:pl-2">
-            <div className="text-2xl font-bold text-[#21498a] mb-1">
-              {property.price.toLocaleString('tr-TR')} {currencySymbol}
-            </div>
-            <div className="flex items-center gap-1 mb-4">
-              <a href="#" className="text-[#0059ab] text-sm font-semibold hover:underline cursor-pointer">
-                {property.location}
-              </a>
+        {/* Main Grid: Gallery + Quick Highlights (Left) | Contact & Trust Sidebar (Right) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10">
+          {/* Left Column (8 cols) */}
+          <div className="lg:col-span-8 space-y-8">
+            <div className="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm">
+              <PropertyGallery images={allImages} title={property.title} />
             </div>
 
-            <div className="w-full border-t border-[#e5e5e5] text-xs">
+            {/* Quick Highlight Cards */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[
-                { label: 'İlan No', value: <span className="text-[#cc0000] font-bold">{property.propertyNo.split('-')[0]}</span> },
-                { label: 'İlan Tarihi', value: new Date(property.createdAt).toLocaleDateString('tr-TR', { day: '2-digit', month: 'long', year: 'numeric' }) },
-                { label: 'Durumu', value: property.status },
-                { label: 'Türü', value: property.type },
-                { label: 'm²', value: property.area > 0 ? property.area : 'Belirtilmemiş' },
-                { label: 'Bina Yaşı', value: property.buildingAge || 'Sıfır' },
-                { label: 'Oda Sayısı', value: property.bedrooms || '0' },
-                { label: 'Isıtma', value: property.heating || 'Yok' },
-                { label: 'Yapının Durumu', value: property.buildingCondition || 'Sıfır' },
-                { label: 'Tapu Durumu', value: property.titleStatus || 'Kat Mülkiyetli' },
-                { label: 'Kimden', value: <span className="text-[#cc0000]">{property.agentName !== 'Mustafa AÇIKYÜREK' ? 'Emlak Ofisinden' : 'Sahibinden'}</span> },
-              ].map((row, i) => (
-                <div key={i} className="flex border-b border-[#e5e5e5] py-1.5 hover:bg-[#f9f9f9]">
-                  <div className="w-[140px] font-bold text-[#333] shrink-0">{row.label}</div>
-                  <div className="text-[#333]">{row.value}</div>
+                { icon: 'square_foot', label: 'Brüt / Net Alan', value: property.netArea > 0 ? `${property.area} / ${property.netArea} m²` : (property.area > 0 ? `${property.area} m²` : 'Belirtilmemiş') },
+                { icon: 'bed', label: 'Oda Sayısı', value: property.bedrooms || 'Belirtilmemiş' },
+                { icon: 'layers', label: 'Bulunduğu Kat', value: property.floorNumber ? `${property.floorNumber}${property.totalFloors ? ` / ${property.totalFloors}` : ''}` : (property.totalFloors || 'Belirtilmemiş') },
+                { icon: 'local_fire_department', label: 'Isıtma', value: property.heating || 'Belirtilmemiş' },
+              ].map((item, idx) => (
+                <div key={idx} className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col gap-1.5">
+                  <div className="w-9 h-9 rounded-xl bg-rose-50 text-[#b70011] flex items-center justify-center mb-1">
+                    <span className="material-symbols-outlined text-[20px]">{item.icon}</span>
+                  </div>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">{item.label}</span>
+                  <span className="text-sm font-bold text-[#131b2e] truncate" title={item.value}>{item.value}</span>
                 </div>
               ))}
             </div>
 
-            <div className="mt-4 flex items-center gap-1 text-[#0059ab] text-xs hover:underline cursor-pointer">
-              <span className="material-symbols-outlined text-[14px]">flag</span> İlan İle İlgili Şikayetim Var
+            {/* All Technical Specs Card */}
+            <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
+              <h2 className="text-lg font-bold text-[#131b2e] mb-5 flex items-center gap-2">
+                <span className="w-1.5 h-6 bg-[#b70011] rounded-full"></span>
+                Gayrimenkul Künyesi & Teknik Detaylar
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-sm">
+                {[
+                  { label: 'İlan No', value: <span className="text-[#b70011] font-bold font-mono">{property.propertyNo}</span> },
+                  { label: 'Emlak Türü', value: property.type },
+                  { label: 'İlan Durumu', value: property.status },
+                  { label: 'Brüt Alan', value: property.area > 0 ? `${property.area} m²` : 'Belirtilmemiş' },
+                  ...(property.netArea > 0 ? [{ label: 'Net Alan', value: `${property.netArea} m²` }] : []),
+                  { label: 'Oda Sayısı', value: property.bedrooms || 'Belirtilmemiş' },
+                  { label: 'Bina Yaşı', value: property.buildingAge || 'Belirtilmemiş' },
+                  ...(property.floorNumber ? [{ label: 'Bulunduğu Kat', value: property.floorNumber }] : []),
+                  ...(property.totalFloors ? [{ label: 'Kat Sayısı', value: property.totalFloors }] : []),
+                  { label: 'Isıtma Sistemi', value: property.heating || 'Belirtilmemiş' },
+                  { label: 'Banyo Sayısı', value: property.bathrooms ? `${property.bathrooms} Banyo` : '1 Banyo' },
+                  ...(property.balcony ? [{ label: 'Balkon', value: property.balcony }] : []),
+                  ...(property.kitchen ? [{ label: 'Mutfak Tipi', value: property.kitchen }] : []),
+                  ...(property.parking ? [{ label: 'Otopark', value: property.parking }] : []),
+                  ...(property.facade ? [{ label: 'Cephe Yönü', value: property.facade }] : []),
+                  { label: 'Tapu Durumu', value: <span className="font-bold text-emerald-700">{property.titleStatus || 'Kat Mülkiyeti'}</span> },
+                  { label: 'Kullanım Durumu', value: property.usageStatus || 'Boş' },
+                  { label: 'Krediye Uygunluk', value: property.isCreditEligible ? 'Evet (Uygun)' : 'Hayır' },
+                  { label: 'Takas', value: property.isExchangeable ? 'Evet (Takaslı)' : 'Hayır' },
+                  ...(property.dues > 0 ? [{ label: 'Aidat', value: `${property.dues.toLocaleString('tr-TR')} TL` }] : []),
+                  ...(property.deposit > 0 ? [{ label: 'Depozito', value: `${property.deposit.toLocaleString('tr-TR')} TL` }] : []),
+                  { label: 'Kimden', value: <span className="font-semibold text-[#131b2e]">{property.fromWho || property.agentName || 'Üçüzler Emlak'}</span> },
+                ].map((row, i) => (
+                  <div key={i} className="flex items-center justify-between py-2.5 border-b border-slate-100">
+                    <span className="text-slate-500 font-medium">{row.label}</span>
+                    <span className="text-[#131b2e] font-semibold text-right">{row.value}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* Right: Contact Card */}
-          <div className="w-full lg:w-[260px] shrink-0 flex flex-col gap-4">
-
-            <div className="border border-[#e5e5e5] bg-white shadow-sm">
-              <div className="p-4 bg-[#f8f8f8] border-b border-[#e5e5e5]">
-                <div className="font-bold text-[#333] text-base">{property.agentName}</div>
-                <div className="text-xs text-[#999] mt-1">Hesap açma tarihi: Eylül 2022</div>
+          {/* Right Column (4 cols): Sticky Contact & Trust */}
+          <div className="lg:col-span-4">
+            <div className="sticky top-6 space-y-5">
+              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                <ContactCardActions
+                  agentName={property.agentName || "Mustafa AÇIKYÜREK"}
+                  phone="+90 545 559 62 12"
+                  title={property.title}
+                  propertyNo={property.propertyNo}
+                />
               </div>
-              <div className="p-4 flex flex-col gap-3">
-                <div className="flex justify-between items-center bg-white border border-[#ccc] p-2">
-                  <span className="text-[#666] text-sm font-semibold">Cep</span>
-                  <span className="font-bold text-[#333] text-sm tracking-tight">
-                    {property.agentPhone || '0 (541) 179 49 49'}
-                  </span>
+
+              <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+                <div className="flex items-center gap-2.5 text-[#131b2e] font-bold mb-2 text-sm">
+                  <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <span className="material-symbols-outlined text-[18px]">verified_user</span>
+                  </div>
+                  Üçüzler Emlak Güvencesi
                 </div>
-                <button className="flex items-center justify-center gap-2 text-[#0059ab] text-sm font-semibold hover:underline mt-1 bg-transparent border-0">
-                  <span className="material-symbols-outlined text-[18px]">chat</span> Mesaj gönder
-                </button>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Tüm portföylerimiz yerinde ekspertiz edilmiş olup, tapu ve mevzuat kontrolleri kurumumuz tarafından titizlikle yürütülmektedir.
+                </p>
+              </div>
+
+              <div className="bg-slate-900 text-white rounded-2xl p-5 shadow-sm">
+                <div className="flex items-center gap-2.5 font-bold mb-2 text-sm">
+                  <span className="material-symbols-outlined text-[18px] text-amber-400">security</span>
+                  Güvenli İşlem İpucu
+                </div>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Kiralayacağınız veya satın alacağınız gayrimenkulü yerinde görmeden kapora ve benzeri bir ödeme gerçekleştirmeyin.
+                </p>
               </div>
             </div>
-
-            <div className="border border-[#e5e5e5] bg-white p-4 shadow-sm">
-              <div className="flex items-center gap-2 text-[#0059ab] font-bold mb-3 text-[13px]">
-                <span className="material-symbols-outlined text-[20px]">security</span>
-                Güvenlik İpuçları
-              </div>
-              <div className="text-[11px] text-[#666] leading-relaxed">
-                Kiralayacağınız gayrimenkulu görmeden kapora ve benzeri bir ödeme gerçekleştirmeyin.
-                <br /><br />
-                Detaylı bilgi için <a href="#" className="text-[#0059ab] hover:underline">tıklayın.</a>
-              </div>
-            </div>
-
           </div>
-
         </div>
 
         {/* Tabbed Section */}
@@ -186,9 +288,17 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           exteriorFeatures={property.exteriorFeatures}
           neighborhoodFeatures={property.neighborhoodFeatures}
           transportation={property.transportation}
+          viewFeatures={property.viewFeatures}
+          suitableForDisabled={property.suitableForDisabled}
         />
 
-      </div>
+        {/* Related Properties */}
+        <div className="mt-12">
+          <RelatedProperties properties={relatedProperties} />
+        </div>
+      </main>
+
+      <SiteFooter />
     </div>
   );
 }

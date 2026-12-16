@@ -52,12 +52,14 @@ export default function FilterSidebar({ totalProperties }: { totalProperties: nu
     params.delete('heating');
     params.delete('features');
     params.delete('titleStatus');
+    params.delete('page');
     router.push(`/?${params.toString()}#detayli-filtre`);
     router.refresh();
   };
 
   const applyFilters = () => {
     const params = new URLSearchParams(searchParams.toString());
+    params.delete('page');
     
     if (activeCurrency !== 'TL') params.set('currency', activeCurrency); else params.delete('currency');
     if (minPrice) params.set('minPrice', minPrice); else params.delete('minPrice');

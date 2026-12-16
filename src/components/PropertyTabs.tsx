@@ -2,15 +2,23 @@
 
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
+import {
+  INTERIOR_OPTIONS,
+  EXTERIOR_OPTIONS,
+  NEIGHBORHOOD_OPTIONS,
+  TRANSPORTATION_OPTIONS,
+  VIEW_OPTIONS,
+  DISABLED_OPTIONS,
+} from '@/components/admin/PropertyForm';
 
 const MapView = dynamic(() => import('./MapView'), {
   ssr: false,
-  loading: () => <div className="h-[400px] w-full bg-gray-100 animate-pulse rounded-lg" />,
+  loading: () => <div className="h-[400px] w-full bg-slate-100 animate-pulse rounded-2xl" />,
 });
 
 const RealEstateIndexChart = dynamic(() => import('./RealEstateIndexChart'), {
   ssr: false,
-  loading: () => <div className="h-[500px] w-full bg-zinc-100 animate-pulse rounded-xl border border-zinc-200" />,
+  loading: () => <div className="h-[500px] w-full bg-slate-100 animate-pulse rounded-2xl border border-slate-200" />,
 });
 
 type Tab = 'detay' | 'konum' | 'endeks';
@@ -27,136 +35,145 @@ interface Props {
   exteriorFeatures?: string;
   neighborhoodFeatures?: string;
   transportation?: string;
+  viewFeatures?: string;
+  suitableForDisabled?: string;
 }
 
-const INTERIOR_OPTIONS = ['ADSL', 'Ahşap Doğrama', 'Akıllı Ev', 'Alarm (Hırsız)', 'Alarm (Yangın)', 'Alaturka Tuvalet', 'Alüminyum Doğrama', 'Amerikan Kapı', 'Ankastre Fırın', 'Asansör', 'Balkon', 'Barbekü', 'Beyaz Eşya', 'Boyalı', 'Çelik Kapı', 'Duşakabin', 'Ebeveyn Banyosu', 'Giyinme Odası', 'Gömme Dolap', 'Görüntülü Diafon', 'Hilton Banyo', 'Isıcam', 'Kablo TV', 'Kiler', 'Klima', 'Laminat Zemin', 'Mutfak (Ankastre)', 'Mutfak Doğalgazı', 'Panel Kapı', 'Panjur', 'Parke Zemin', 'PVC Doğrama', 'Seramik Zemin', 'Spot Aydınlatma', 'Şömine', 'Teras', 'Vestiyer', 'Yerden Isıtma'];
-const EXTERIOR_OPTIONS = ['24 Saat Güvenlik', 'Açık Yüzme Havuzu', 'Ahşap Doğrama', 'Asansör', 'Buhar Odası', 'Çocuk Oyun Parkı', 'Güvenlik', 'Hidrofor', 'Isı Yalıtımı', 'Jeneratör', 'Kablo TV', 'Kamera Sistemi', 'Kapalı Garaj', 'Kapalı Yüzme Havuzu', 'Kapıcı', 'Müstakil Havuzlu', 'Otopark', 'Oyun Parkı', 'Sauna', 'Ses Yalıtımı', 'Siding', 'Spor Alanı', 'Su Deposu', 'Tenis Kortu', 'Uydu', 'Yangın Merdiveni'];
-const NEIGHBORHOOD_OPTIONS = ['Alışveriş Merkezi', 'Belediye', 'Cami', 'Cemevi', 'Denize Sıfır', 'Eczane', 'Eğlence Merkezi', 'Fuar', 'Hastane', 'İlkokul-Ortaokul', 'İtfaiye', 'Lise', 'Market', 'Park', 'Polis Merkezi', 'Sağlık Ocağı', 'Semt Pazarı', 'Spor Salonu', 'Şehir Merkezi', 'Üniversite'];
-const TRANSPORTATION_OPTIONS = ['Avrasya Tüneli', 'Boğaziçi Köprüleri', 'Caddeye Yakın', 'Deniz Otobüsü', 'Dolmuş', 'E-5', 'Havaalanı', 'İskele', 'Marmaray', 'Metro', 'Metrobüs', 'Minibüs', 'Otobüs Durağı', 'Sahil', 'TEM', 'Tramvay'];
-
-export default function PropertyTabs({ description, location, mapLocation, price, area, type, status, interiorFeatures, exteriorFeatures, neighborhoodFeatures, transportation }: Props) {
+export default function PropertyTabs({
+  description,
+  location,
+  mapLocation,
+  price,
+  area,
+  type,
+  status,
+  interiorFeatures,
+  exteriorFeatures,
+  neighborhoodFeatures,
+  transportation,
+  viewFeatures,
+  suitableForDisabled,
+}: Props) {
   const [activeTab, setActiveTab] = useState<Tab>('detay');
 
   const tabClass = (tab: Tab) =>
     tab === activeTab
-      ? 'bg-[#ffcc00] border-t border-l border-r border-[#ffcc00] px-6 py-2.5 font-bold text-[#333] cursor-default'
-      : 'bg-white border-t border-r border-[#ccc] px-6 py-2.5 text-[#0059ab] cursor-pointer hover:bg-gray-50';
+      ? 'flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-[#b70011] text-white shadow-md shadow-rose-900/15 transition-all cursor-default'
+      : 'flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:text-[#131b2e] hover:bg-slate-100 transition-all cursor-pointer';
 
-  // Parse mapLocation "lat,lng"
   const mapLat = mapLocation ? parseFloat(mapLocation.split(',')[0]) : undefined;
   const mapLng = mapLocation ? parseFloat(mapLocation.split(',')[1]) : undefined;
 
+  const FeatureGroup = ({
+    title,
+    icon,
+    options,
+    value,
+  }: {
+    title: string;
+    icon: string;
+    options: string[];
+    value?: string;
+  }) => {
+    if (!value) return null;
+    const selected = options.filter((opt) => value.includes(opt));
+    if (selected.length === 0) return null;
+
+    return (
+      <div className="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-5">
+        <div className="flex items-center gap-2 text-[#131b2e] font-bold text-sm mb-4">
+          <div className="w-8 h-8 rounded-lg bg-rose-50 text-[#b70011] flex items-center justify-center">
+            <span className="material-symbols-outlined text-[18px]">{icon}</span>
+          </div>
+          <span>{title}</span>
+          <span className="ml-auto text-xs font-semibold text-slate-400 bg-white px-2.5 py-0.5 rounded-full border border-slate-200">
+            {selected.length} Özellik
+          </span>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {selected.map((label, i) => (
+            <span
+              key={i}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200/90 text-xs font-semibold text-slate-700 shadow-2xs"
+            >
+              <span className="material-symbols-outlined text-[15px] text-emerald-600">check_circle</span>
+              {label}
+            </span>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
   return (
-    <div className="mt-10">
+    <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
       {/* Tab Navigation */}
-      <div className="flex border-b border-[#ccc] text-[13px]">
-        <div className={tabClass('detay')} onClick={() => setActiveTab('detay')}>
-          İlan Detayları
-        </div>
-        <div className={tabClass('konum')} onClick={() => setActiveTab('konum')}>
-          Konumu ve Bölge Bilgisi
-        </div>
-        <div className={tabClass('endeks')} onClick={() => setActiveTab('endeks')}>
-          Emlak Endeksi
-        </div>
+      <div className="flex flex-wrap items-center gap-2 p-4 border-b border-slate-200/80 bg-slate-50/60">
+        <button type="button" className={tabClass('detay')} onClick={() => setActiveTab('detay')}>
+          <span className="material-symbols-outlined text-[18px]">description</span>
+          İlan Açıklaması & Özellikler
+        </button>
+        <button type="button" className={tabClass('konum')} onClick={() => setActiveTab('konum')}>
+          <span className="material-symbols-outlined text-[18px]">location_on</span>
+          Konum & Harita
+        </button>
+        <button type="button" className={tabClass('endeks')} onClick={() => setActiveTab('endeks')}>
+          <span className="material-symbols-outlined text-[18px]">monitoring</span>
+          Bölge Emlak Endeksi
+        </button>
       </div>
 
       {/* Tab Content */}
-      <div className="border-x border-b border-[#ccc] p-4 bg-white mb-10 shadow-sm">
-
-        {/* İlan Detayları */}
+      <div className="p-6 sm:p-8">
         {activeTab === 'detay' && (
-          <>
-            {/* Açıklama */}
-            <div className="mb-6">
-              <div className="bg-[#f5f5f5] border border-[#e5e5e5] px-3 py-1.5 font-bold text-[#333] mb-4 flex justify-between items-center text-[13px] rounded-t-sm">
-                Açıklama
-              </div>
-              <div className="px-2 text-sm text-[#333] leading-[1.8] whitespace-pre-line font-medium">
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-lg font-bold text-[#131b2e] mb-4 flex items-center gap-2">
+                <span className="w-1.5 h-6 bg-[#b70011] rounded-full"></span>
+                Gayrimenkul Açıklaması
+              </h3>
+              <div className="text-sm sm:text-base text-slate-700 leading-[1.85] whitespace-pre-line bg-slate-50/50 p-5 rounded-2xl border border-slate-100">
                 {description || 'İlan sahibi açıklama belirtmemiş.'}
               </div>
             </div>
 
-            {/* Özellikler */}
-            {(interiorFeatures || exteriorFeatures || neighborhoodFeatures || transportation) && (
-              <div>
-                <div className="bg-[#f5f5f5] border border-[#e5e5e5] px-3 py-1.5 font-bold text-[#333] mb-4 flex justify-between items-center text-[13px] rounded-t-sm">
-                  Özellikler
-                </div>
-                <div className="px-2 space-y-6">
-                  
-                  {interiorFeatures && (
-                    <div>
-                      <div className="text-[#00a9e0] font-bold text-xs mb-2 pl-2">İç Özellikler</div>
-                      <div className="bg-[#fffbf0] border border-[#f0e6d2] p-5 grid grid-cols-2 md:grid-cols-4 gap-y-3 gap-x-4">
-                        {INTERIOR_OPTIONS.map((label, i) => {
-                          const checked = interiorFeatures.includes(label);
-                          return (
-                            <div key={i} className={`flex items-center gap-1.5 text-[12px] ${checked ? 'text-[#333] font-bold' : 'text-[#999]'}`}>
-                              {checked ? <span className="text-[#009900] font-extrabold text-[12px]">✔</span> : <span className="w-[12px]" />}
-                              <span>{label}</span>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-
-                  {exteriorFeatures && (
-                    <div>
-                      <div className="text-[#00a9e0] font-bold text-xs mb-2 pl-2">Dış Özellikler</div>
-                      <div className="bg-[#fffbf0] border border-[#f0e6d2] p-5 grid grid-cols-2 md:grid-cols-4 gap-y-3 gap-x-4">
-                        {EXTERIOR_OPTIONS.map((label, i) => {
-                          const checked = exteriorFeatures.includes(label);
-                          return (
-                            <div key={i} className={`flex items-center gap-1.5 text-[12px] ${checked ? 'text-[#333] font-bold' : 'text-[#999]'}`}>
-                              {checked ? <span className="text-[#009900] font-extrabold text-[12px]">✔</span> : <span className="w-[12px]" />}
-                              <span>{label}</span>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-
-                  {(neighborhoodFeatures || transportation) && (
-                    <div>
-                      <div className="text-[#00a9e0] font-bold text-xs mb-2 pl-2">Muhit ve Ulaşım</div>
-                      <div className="bg-[#fffbf0] border border-[#f0e6d2] p-5 grid grid-cols-2 md:grid-cols-4 gap-y-3 gap-x-4">
-                        {[...NEIGHBORHOOD_OPTIONS, ...TRANSPORTATION_OPTIONS].map((label, i) => {
-                          const checked = (neighborhoodFeatures?.includes(label) || transportation?.includes(label));
-                          return (
-                            <div key={i} className={`flex items-center gap-1.5 text-[12px] ${checked ? 'text-[#333] font-bold' : 'text-[#999]'}`}>
-                              {checked ? <span className="text-[#009900] font-extrabold text-[12px]">✔</span> : <span className="w-[12px]" />}
-                              <span>{label}</span>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-
+            {(interiorFeatures ||
+              exteriorFeatures ||
+              neighborhoodFeatures ||
+              transportation ||
+              viewFeatures ||
+              suitableForDisabled) && (
+              <div className="space-y-4">
+                <h3 className="text-lg font-bold text-[#131b2e] mb-4 flex items-center gap-2">
+                  <span className="w-1.5 h-6 bg-[#b70011] rounded-full"></span>
+                  Donanım ve Çevre Özellikleri
+                </h3>
+                <div className="grid grid-cols-1 gap-4">
+                  <FeatureGroup title="İç Özellikler" icon="chair" options={INTERIOR_OPTIONS} value={interiorFeatures} />
+                  <FeatureGroup title="Dış & Site Özellikleri" icon="pool" options={EXTERIOR_OPTIONS} value={exteriorFeatures} />
+                  <FeatureGroup title="Muhit / Çevre Olanakları" icon="local_convenience_store" options={NEIGHBORHOOD_OPTIONS} value={neighborhoodFeatures} />
+                  <FeatureGroup title="Ulaşım Olanakları" icon="tram" options={TRANSPORTATION_OPTIONS} value={transportation} />
+                  <FeatureGroup title="Manzara" icon="panorama" options={VIEW_OPTIONS} value={viewFeatures} />
+                  <FeatureGroup title="Engelliye & Yaşlıya Uygunluk" icon="accessible" options={DISABLED_OPTIONS} value={suitableForDisabled} />
                 </div>
               </div>
             )}
-          </>
-        )}
-
-        {/* Konumu ve Bölge Bilgisi */}
-        {activeTab === 'konum' && (
-          <div>
-            <div className="text-sm text-[#555] mb-3">
-              <span className="font-semibold text-[#333]">Konum:</span> {location}
-            </div>
-            <MapView
-              lat={mapLat}
-              lng={mapLng}
-              searchQuery={!mapLat ? location : undefined}
-            />
           </div>
         )}
 
-        {/* Emlak Endeksi */}
+        {activeTab === 'konum' && (
+          <div className="space-y-4">
+            <div className="flex items-center gap-2 text-sm text-slate-700 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+              <span className="material-symbols-outlined text-[#b70011] text-[20px]">location_on</span>
+              <span className="font-semibold text-[#131b2e]">Konum:</span>
+              <span>{location}</span>
+            </div>
+            <div className="rounded-2xl overflow-hidden border border-slate-200">
+              <MapView lat={mapLat} lng={mapLng} searchQuery={!mapLat ? location : undefined} />
+            </div>
+          </div>
+        )}
+
         {activeTab === 'endeks' && (
           <RealEstateIndexChart
             location={location}
@@ -166,7 +183,6 @@ export default function PropertyTabs({ description, location, mapLocation, price
             status={status}
           />
         )}
-
       </div>
     </div>
   );

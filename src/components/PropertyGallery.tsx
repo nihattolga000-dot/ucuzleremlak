@@ -25,7 +25,7 @@ export default function PropertyGallery({ images, title }: Props) {
 
   if (!images || images.length === 0) {
     return (
-      <div className="w-full lg:w-[480px] shrink-0 border border-[#e5e5e5] p-1 bg-white">
+      <div className="w-full rounded-xl overflow-hidden bg-white">
         <div className="relative aspect-[4/3] bg-gray-100 flex items-center justify-center text-gray-400">
           Fotoğraf Yok
         </div>
@@ -45,10 +45,10 @@ export default function PropertyGallery({ images, title }: Props) {
 
   return (
     <>
-      <div className="w-full lg:w-[480px] shrink-0 border border-[#e5e5e5] p-1 bg-white">
+      <div className="w-full rounded-xl overflow-hidden bg-white">
         {/* Main Image */}
         <div 
-          className="relative aspect-[4/3] bg-gray-100 mb-1 cursor-pointer group"
+          className="relative aspect-[16/10] max-h-[460px] w-full bg-gray-100 mb-1 cursor-pointer group overflow-hidden rounded-lg"
           onClick={() => setIsModalOpen(true)}
         >
           <img src={images[currentIndex]} alt={title} className="w-full h-full object-cover" />

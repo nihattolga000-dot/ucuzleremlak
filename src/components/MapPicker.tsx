@@ -2,7 +2,6 @@
 
 import { useEffect, useState, useRef } from 'react';
 import { MapContainer, TileLayer, Marker, useMapEvents, useMap, GeoJSON } from 'react-leaflet';
-import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 
 // Fix for default Leaflet marker icons not showing in Next.js
@@ -107,8 +106,8 @@ export default function MapPicker({ onLocationSelect, initialLat, initialLng, se
   const [boundary, setBoundary] = useState<any>(null);
   const ignoreSearchRef = useRef<string | null>(null);
   
-  // Default to Ankara/Turkey if no initial location
-  const center: [number, number] = initialLat && initialLng ? [initialLat, initialLng] : [39.92077, 32.85411];
+  // Default to Kayseri/Turkey if no initial location
+  const center: [number, number] = initialLat && initialLng ? [initialLat, initialLng] : [38.7205, 35.4826];
 
   return (
     <div className="h-[300px] w-full rounded-lg overflow-hidden border border-zinc-700 relative z-0">

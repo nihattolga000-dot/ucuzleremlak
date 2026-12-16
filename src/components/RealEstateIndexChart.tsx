@@ -182,7 +182,7 @@ export default function RealEstateIndexChart({ location, price, area, type, stat
             />
             <Tooltip
               contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
-              formatter={(value: number, name: string) => [`${value.toLocaleString()} ${currency}`, name === 'districtPrice' ? district : city]}
+              formatter={(value: any, name: any) => [`${Number(value || 0).toLocaleString()} ${currency}`, name === 'districtPrice' ? district : city]}
               labelStyle={{ color: '#52525b', fontWeight: 600, marginBottom: '4px' }}
             />
             
