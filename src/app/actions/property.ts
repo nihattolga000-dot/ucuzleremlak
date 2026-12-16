@@ -2,9 +2,16 @@
 
 import { prisma } from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
-import { writeFile, mkdir } from 'fs/promises';
-import { join } from 'path';
-import { existsSync } from 'fs';
+import { put } from '@vercel/blob';
+
+async function uploadToBlob(file: File, prefix = ''): Promise<string> {
+  const safeName = file.name.replace(/\s+/g, '-');
+  const pathname = `uploads/${prefix}${Date.now()}-${safeName}`;
+  const blob = await put(pathname, file, {
+    access: 'public',
+  });
+  return blob.url;
+}
 
 export async function addProperty(formData: FormData) {
   const title = (formData.get('title') as string || '').trim();
@@ -36,19 +43,10 @@ export async function addProperty(formData: FormData) {
   const imageFiles = formData.getAll('images') as File[];
   const imageUrls: string[] = [];
 
-  const uploadsDir = join(process.cwd(), 'public/uploads');
-  if (!existsSync(uploadsDir)) {
-    await mkdir(uploadsDir, { recursive: true });
-  }
-
   for (const file of imageFiles) {
-    if (file && file.name) {
-      const bytes = await file.arrayBuffer();
-      const buffer = Buffer.from(bytes);
-      const fileName = `${Date.now()}-${file.name.replace(/\s+/g, '-')}`;
-      const filePath = join(uploadsDir, fileName);
-      await writeFile(filePath, buffer);
-      imageUrls.push(`/uploads/${fileName}`);
+    if (file && file.name && file.size > 0) {
+      const url = await uploadToBlob(file);
+      imageUrls.push(url);
     }
   }
 
@@ -66,13 +64,8 @@ export async function addProperty(formData: FormData) {
   
   let videoUrl = '';
   const videoFile = formData.get('videoFile') as File | null;
-  if (videoFile && videoFile.name) {
-    const bytes = await videoFile.arrayBuffer();
-    const buffer = Buffer.from(bytes);
-    const fileName = `video-${Date.now()}-${videoFile.name.replace(/\s+/g, '-')}`;
-    const filePath = join(uploadsDir, fileName);
-    await writeFile(filePath, buffer);
-    videoUrl = `/uploads/${fileName}`;
+  if (videoFile && videoFile.name && videoFile.size > 0) {
+    videoUrl = await uploadToBlob(videoFile, 'video-');
   }
 
   const kitchen = (formData.get('kitchen') as string) || '';
@@ -208,19 +201,10 @@ export async function updateProperty(id: string, formData: FormData) {
   const imageFiles = formData.getAll('images') as File[];
   const newImageUrls: string[] = [];
 
-  const uploadsDir = join(process.cwd(), 'public/uploads');
-  if (!existsSync(uploadsDir)) {
-    await mkdir(uploadsDir, { recursive: true });
-  }
-
   for (const file of imageFiles) {
-    if (file && file.name) {
-      const bytes = await file.arrayBuffer();
-      const buffer = Buffer.from(bytes);
-      const fileName = `${Date.now()}-${file.name.replace(/\s+/g, '-')}`;
-      const filePath = join(uploadsDir, fileName);
-      await writeFile(filePath, buffer);
-      newImageUrls.push(`/uploads/${fileName}`);
+    if (file && file.name && file.size > 0) {
+      const url = await uploadToBlob(file);
+      newImageUrls.push(url);
     }
   }
 
@@ -251,13 +235,8 @@ export async function updateProperty(id: string, formData: FormData) {
 
   let videoUrl = existingProperty.videoUrl;
   const videoFile = formData.get('videoFile') as File | null;
-  if (videoFile && videoFile.name) {
-    const bytes = await videoFile.arrayBuffer();
-    const buffer = Buffer.from(bytes);
-    const fileName = `video-${Date.now()}-${videoFile.name.replace(/\s+/g, '-')}`;
-    const filePath = join(uploadsDir, fileName);
-    await writeFile(filePath, buffer);
-    videoUrl = `/uploads/${fileName}`;
+  if (videoFile && videoFile.name && videoFile.size > 0) {
+    videoUrl = await uploadToBlob(videoFile, 'video-');
   }
 
   const kitchen = (formData.get('kitchen') as string) || '';
